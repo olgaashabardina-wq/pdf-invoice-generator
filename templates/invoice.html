@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Счёт {{ invoice_id }}</title>
+  <style>
+    /* Базовые настройки для кириллицы */
+    body {
+      font-family: DejaVu Sans, Arial, sans-serif;
+      font-size: 12pt;
+      color: #111;
+    }
+
+    h1 {
+      font-size: 18pt;
+      margin: 0 0 10px 0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .meta {
+      margin: 8px 0 14px 0;
+      line-height: 1.4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      table-layout: fixed; /* важно для длинных строк */
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 6px 8px;
+      vertical-align: top;
+
+      /* перенос длинных строк */
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    th {
+      background: #f2f2f2;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .col-name { width: 55%; }
+    .col-qty  { width: 15%; text-align: right; }
+    .col-price{ width: 15%; text-align: right; }
+    .col-sum  { width: 15%; text-align: right; }
+
+    .total {
+      margin-top: 10px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 13pt;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+  </style>
+</head>
+<body>
+  <h1>Счёт на оплату № {{ invoice_id }}</h1>
+
+  <div class="meta">
+    <div><strong>Дата:</strong> {{ invoice_date }}</div>
+    <div><strong>Покупатель:</strong> {{ customer_name }}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="col-name">Наименование</th>
+        <th class="col-qty">Кол-во</th>
+        <th class="col-price">Цена</th>
+        <th class="col-sum">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ items | safe }}
+    </tbody>
+  </table>
+
+  <div class="total">Итого: {{ total_sum }}</div>
+</body>
+</html>
+
+
+
